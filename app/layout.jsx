@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
         />
 
         <Script
-          src="https://magicchat-core.github.io/dev-ssc-client-cdns/bundle.js"
+          src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"
           strategy="beforeInteractive"
         />
       </body>
