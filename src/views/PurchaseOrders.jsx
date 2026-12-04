@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import api from '../api/client';
 
 export default function PurchaseOrders() {
-  const [pos, setPOs] = useState([]);
+  const [pos, setPOs] = useState({ purchase_orders: [] });
   const [materials, setMaterials] = useState([]);
   const [form, setForm] = useState({ supplier: 'FreshMeat', material_id: 'chicken', qty: 10, unit: 'kg' });
   const [error, setError] = useState('');
@@ -13,6 +13,23 @@ export default function PurchaseOrders() {
   async function load() {
     try {
       const [p, inv] = await Promise.all([api.get('/purchase-orders'), api.get('/inventory')]);
+
+      // ─────────────────────────────────────────────────────────────────
+      // DIAGNOSTIC: shape of both responses, before any transform
+      // ─────────────────────────────────────────────────────────────────
+      console.log('PURCHASE_ORDER_RES_CHANGED :: /purchase-orders', {
+        isArray: Array.isArray(p.data),
+        keys: p.data && typeof p.data === 'object' ? Object.keys(p.data) : null,
+        type: Array.isArray(p.data) ? 'array' : typeof p.data,
+        sample: Array.isArray(p.data) ? p.data.slice(0, 1) : p.data,
+      });
+      console.log('PURCHASE_ORDER_RES_CHANGED :: /inventory', {
+        isArray: Array.isArray(inv.data),
+        keys: inv.data && typeof inv.data === 'object' ? Object.keys(inv.data) : null,
+        type: Array.isArray(inv.data) ? 'array' : typeof inv.data,
+        sample: Array.isArray(inv.data) ? inv.data.slice(0, 1) : inv.data,
+      });
+
       setPOs(p.data);
       setMaterials(inv.data);
       if (inv.data.length && !inv.data.some((m) => m.material_id === form.material_id)) {
@@ -78,7 +95,7 @@ export default function PurchaseOrders() {
           <tr><th>PO</th><th>Supplier</th><th>Material</th><th>Qty</th><th>Status</th><th>Actions</th></tr>
         </thead>
         <tbody>
-          {pos.map((p) => (
+          {pos?.purchase_orders.map((p) => (
             <tr key={p.po_id}>
               <td className="mono">{p.po_id}</td>
               <td>{p.supplier}</td>

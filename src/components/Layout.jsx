@@ -5,13 +5,14 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/api/AuthContext';
 
 const nav = [
-  { to: '/',                     label: 'Demos' },
-  { to: '/owner',                label: 'Running Tables' },
-  { to: '/owner/menu',           label: 'Menu' },
-  { to: '/owner/inventory',      label: 'Inventory' },
+  { to: '/',                      label: 'Demos' },
+  { to: '/owner',                 label: 'Running Tables' },
+  { to: '/owner/menu',            label: 'Menu' },
+  { to: '/owner/inventory',       label: 'Inventory' },
   { to: '/owner/purchase-orders', label: 'Purchase Orders' },
-  { to: '/owner/orders',         label: 'Orders' },
-  { to: '/owner/customers',      label: 'Customers' },
+  { to: '/owner/payments',        label: 'Payments' },   // ← New Link
+  { to: '/owner/orders',          label: 'Orders' },
+  { to: '/owner/customers',       label: 'Customers' },
 ];
 
 export default function Layout({ children }) {
@@ -28,8 +29,8 @@ export default function Layout({ children }) {
     <div className="app-shell">
       <aside className="sidebar">
         <Link href="/" className="brand" style={{ textDecoration: 'none', color: 'inherit' }}>
-  🍛 Ref&nbsp;CRM
-</Link>
+          🍛 Ref&nbsp;CRM
+        </Link>
         <nav>
           {nav.map((n) => {
             const active = n.to === '/' ? pathname === '/' : pathname.startsWith(n.to);
