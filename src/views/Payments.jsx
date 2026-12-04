@@ -46,30 +46,30 @@ export default function Payments() {
         }
     }
 
-     // 2. Open the Backend HTML Page directly
-  function goToBackendCheckout() {
-    if (selected.length === 0) return;
-    
-    // Try to find the token in common localStorage keys or Axios headers
-    const token = 
-      localStorage.getItem('crm_token') || 
-      localStorage.getItem('access_token') || 
-      localStorage.getItem('jwt') || 
-      api.defaults.headers.common['Authorization']?.split(' ')[1] || 
-      '';
+    // 2. Open the Backend HTML Page directly
+    function goToBackendCheckout() {
+        if (selected.length === 0) return;
 
-    if (!token) {
-      alert("Could not find auth token. Please check localStorage keys.");
-      return;
+        // Try to find the token in common localStorage keys or Axios headers
+        const token =
+            localStorage.getItem('crm_token') ||
+            localStorage.getItem('access_token') ||
+            localStorage.getItem('jwt') ||
+            api.defaults.headers.common['Authorization']?.split(' ')[1] ||
+            '';
+
+        if (!token) {
+            alert("Could not find auth token. Please check localStorage keys.");
+            return;
+        }
+
+        // Use the correct backend base URL
+        // (If NEXT_PUBLIC_API_URL is not set, default to your IP)
+        const base = process.env.NEXT_PUBLIC_API_URL || 'http://122.160.157.99:3001';
+        const url = `${base}/po-payment?po_ids=${encodeURIComponent(selected.join(','))}&token=${encodeURIComponent(token)}`;
+
+        window.open(url, '_blank');
     }
-
-    // Use the correct backend base URL
-    // (If NEXT_PUBLIC_API_URL is not set, default to your IP)
-    const base = process.env.NEXT_PUBLIC_API_URL || 'http://122.160.157.99:3001'; 
-    const url = `${base}/po-payment?po_ids=${encodeURIComponent(selected.join(','))}&token=${encodeURIComponent(token)}`;
-    
-    window.open(url, '_blank');
-  }
 
     return (
         <div>

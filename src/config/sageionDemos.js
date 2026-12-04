@@ -1,33 +1,9 @@
-// src/config/sageionDemos.js
-//
-// Single source of truth for "which Sageion app does each demo mount".
-//
-// Every entry is exactly the shape that window.sageion_os.setUp() needs:
-//
-//   setUp(appId, apiKey, region, rootId, version?)
-//
-// rootId:
-//   - "" (empty string) → the SDK falls back to document.body and mounts
-//     the floating chat bubble bottom-right of the viewport. This is what
-//     you want for a full-page demo.
-//   - a DOM id string → the SDK mounts the bubble inside that element.
-//     Use this only if the demo page has a dedicated container.
-//
-// version: leave off unless a specific demo pins to a non-V2 backend.
-//
-// ⚠️ These keys are public — they ship to the browser inside the JS
-// bundle, exactly like the old /config.js did. That is expected: the
-// Sageion api_key is designed to be client-visible and the backend
-// validates by tenant + origin allowlist. Do NOT put any server-only
-// secret here.
-
-
 
 export const SAGEION_DEMO_APPS = {
   demo1: {
-    SAGEION_APP_NAME: "demo1",
-    SAGEION_APP_ID: "APP-mx4rls4t-60ts7p",
-    SAGEION_API_KEY: "cGV0cHVqYV9fU0VQUkFUT1JfX2RlbW8x",
+    SAGEION_APP_NAME: "app1",
+    SAGEION_APP_ID: "APP-mx65noh7-xqxqtx",
+    SAGEION_API_KEY: "cGV0cHVqYV9fU0VQUkFUT1JfX2FwcDE=",
     SAGEION_REGION: "US",
     // API_BASE_URL: "https://squeeze-ankle-stalemate.ngrok-free.dev/api",
     API_BASE_URL: "http://122.160.157.99:3001/api",

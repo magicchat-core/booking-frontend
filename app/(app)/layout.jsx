@@ -22,6 +22,7 @@ export default function AuthedLayout({ children }) {
     const appConfig = getSageionApp(activeDemoId);
     if (!appConfig) return;
 
+    console.log("here are we mounting only?")
     const handle = window.sageion_os.mount({
       appId: appConfig.SAGEION_APP_ID,
       apiKey: appConfig.SAGEION_API_KEY,
