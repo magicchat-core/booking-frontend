@@ -1,0 +1,54 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useAuth } from '@/api/AuthContext';
+
+const nav = [
+  { to: '/',                      label: 'Demos' },
+  { to: '/owner',                 label: 'Running Tables' },
+  { to: '/owner/menu',            label: 'Menu' },
+  { to: '/owner/inventory',       label: 'Inventory' },
+  { to: '/owner/purchase-orders', label: 'Purchase Orders' },
+  { to: '/owner/payments',        label: 'Payments' },   // ← New Link
+  { to: '/owner/orders',          label: 'Orders' },
+  { to: '/owner/customers',       label: 'Customers' },
+];
+
+export default function Layout({ children }) {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  function handleLogout() {
+    logout();
+    router.push('/login');
+  }
+
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <Link href="/" className="brand" style={{ textDecoration: 'none', color: 'inherit' }}>
+          🍛 Ref&nbsp;CRM
+        </Link>
+        <nav>
+          {nav.map((n) => {
+            const active = n.to === '/' ? pathname === '/' : pathname.startsWith(n.to);
+            return (
+              <Link key={n.to} href={n.to} className={active ? 'nav-link active' : 'nav-link'}>
+                {n.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </aside>
+      <div className="main">
+        <header className="topbar">
+          <span className="who">{user?.email} <em>({user?.role})</em></span>
+          <button className="btn btn-ghost" onClick={handleLogout}>Log out</button>
+        </header>
+        <main className="content">{children}</main>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,398 @@
+/* Base wrapper */
+.wrapper {
+  background-color: #0a0a0a;
+  min-height: 100vh;
+  color: #e5e5e5;
+  font-family: system-ui, sans-serif;
+  padding: 2rem;
+}
+
+/* Top nav */
+.topNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap; /* allow wrapping on very narrow screens */
+}
+
+/* Header */
+.header {
+  margin-bottom: 2rem;
+}
+.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.description {
+  color: #a3a3a3;
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.heroVideo {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Two-column main grid */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Cards */
+.card {
+  background-color: #121212;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #262626;
+}
+
+/* Eyebrow label */
+.eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a3a3a3;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+/* Section heading */
+.cardHeading {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+.cardSub {
+  color: #a3a3a3;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Facts grid (4 columns on desktop) */
+.factsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.factCell {
+  border: 1px solid #262626;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+.factValue {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+.factLabel {
+  font-size: 0.7rem;
+  color: #a3a3a3;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+/* API rows */
+.apiList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.apiRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: #0a0a0a;
+  border: 1px solid #262626;
+  padding: 0.75rem;
+  border-radius: 6px;
+  flex-wrap: wrap; /* let purpose drop below on narrow screens */
+}
+.apiLeft {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0; /* allow text truncation */
+}
+.apiMethod {
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  color: #000;
+  flex-shrink: 0;
+}
+.apiPath {
+  font-family: monospace;
+  color: #e5e5e5;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere; /* long paths wrap instead of overflow */
+}
+.apiPurpose {
+  color: #a3a3a3;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* Accordion */
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.accordionItem {
+  border: 1px solid #262626;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.accordionButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  gap: 0.75rem;
+}
+.accordionDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.accordionTitle {
+  flex: 1;
+  font-weight: 500;
+}
+.accordionChevron {
+  color: #a3a3a3;
+  flex-shrink: 0;
+}
+.accordionBody {
+  padding: 0 1rem 1rem 2.5rem;
+  color: #a3a3a3;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Bottom comparison */
+.bottomIntro {
+  margin-top: 5rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+.bottomTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.bottomSub {
+  color: #94a3b8;
+  font-size: 1.15rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.compareCard {
+  background-color: #121212;
+  border: 1px solid #262626;
+  border-radius: 16px;
+  padding: 2.5rem;
+  transition: border-color 0.2s;
+}
+.compareCardGood {
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.05);
+}
+.compareHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.compareIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.compareIconBad {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+.compareIconGood {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+.compareHeading {
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin: 0;
+  font-weight: 600;
+}
+.compareList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.compareItemTitle {
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.compareItemBody {
+  color: #a3a3a3;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.inlineCode {
+  background-color: #262626;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-family: monospace;
+  color: #e5e5e5;
+}
+
+/* ============================================================
+   MOBILE BREAKPOINTS
+   ============================================================ */
+
+/* Tablets / small laptops */
+@media (max-width: 900px) {
+  .mainGrid {
+    grid-template-columns: 1fr; /* stack the two main cards */
+  }
+  .compareGrid {
+    grid-template-columns: 1fr; /* stack comparison cards */
+    gap: 1.5rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  .wrapper {
+    padding: 1rem; /* was 2rem */
+  }
+
+  .topNav {
+    /* Keep buttons side by side but let them wrap gracefully */
+    align-items: stretch;
+  }
+  .topNav > * {
+    flex: 1 1 auto;
+  }
+
+  .title {
+    font-size: 1.75rem; /* was 2.5rem */
+  }
+  .description {
+    font-size: 0.95rem;
+  }
+
+  .card {
+    padding: 1rem; /* was 1.5rem */
+  }
+  .cardHeading {
+    font-size: 1.25rem;
+  }
+
+  /* Facts: 4 cols -> 2 cols on phone */
+  .factsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .factCell {
+    padding: 0.75rem 0.5rem;
+  }
+  .factValue {
+    font-size: 1.05rem;
+  }
+
+  /* API rows: allow purpose to wrap to its own line */
+  .apiRow {
+    align-items: flex-start;
+  }
+  .apiLeft {
+    width: 100%;
+  }
+  .apiPurpose {
+    width: 100%;
+    padding-left: 0.25rem;
+  }
+
+  .accordionBody {
+    padding-left: 1rem; /* less indent on small screens */
+  }
+
+  /* Bottom section */
+  .bottomIntro {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+  }
+  .bottomTitle {
+    font-size: 1.6rem;
+  }
+  .bottomSub {
+    font-size: 1rem;
+  }
+
+  .compareCard {
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+  .compareHeading {
+    font-size: 1.1rem;
+  }
+  .compareItemBody {
+    font-size: 0.9rem;
+  }
+}
+
+/* Very narrow phones (e.g. 360px) */
+@media (max-width: 380px) {
+  .factsGrid {
+    grid-template-columns: 1fr; /* one fact per row if super narrow */
+  }
+  .title {
+    font-size: 1.5rem;
+  }
+  .bottomTitle {
+    font-size: 1.35rem;
+  }
+}
