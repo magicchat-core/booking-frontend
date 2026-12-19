@@ -19,7 +19,7 @@ export function AuthProvider({ children }) {
   async function login(email, password) {
     const { data } = await api.post('/auth/login', { email, password });
     saveSession(data);
-    setUser({ user_id: data.user_id, email: data.email, role: data.role });
+    setUser({ user_id: data.user_id, email: data.email, role: data.role, user_hash: data.user_hash || null });
     return data;
   }
 
@@ -33,7 +33,7 @@ export function AuthProvider({ children }) {
   async function register(email, password, otp) {
     const { data } = await api.post('/auth/register', { email, password, otp });
     saveSession(data);
-    setUser({ user_id: data.user_id, email: data.email, role: data.role });
+    setUser({ user_id: data.user_id, email: data.email, role: data.role, user_hash: data.user_hash || null });
     return data;
   }
 

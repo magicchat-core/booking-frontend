@@ -91,9 +91,11 @@ export function saveSession(data) {
   const user_id = data.user_id || data.user?.id;
   const email = data.email || data.user?.email;
   const role = data.role || data.user?.role;
+  // The backend's signature of user_id for the Sageion widget (signed identity).
+  const user_hash = data.user_hash || null;
 
   localStorage.setItem(TOKEN_KEY, token);
-  localStorage.setItem(USER_KEY, JSON.stringify({ user_id, email, role }));
+  localStorage.setItem(USER_KEY, JSON.stringify({ user_id, email, role, user_hash }));
 }
 
 export function clearSession() {
