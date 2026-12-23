@@ -8,6 +8,16 @@ import { getSageionApp } from '@/config/sageionDemos';
 import './globals.css';
 
 export default function RootLayout({ children }) {
+
+  const isDev = process.env.NODE_ENV === 'development';
+  console.log("Arewrwhrwerwe?",isDev)
+  const bundleSrc = isDev
+    ?  'https://magicchat-core.github.io/dev-ssc-client-cdns/bundle.js'
+    : 'https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js';
+
+    // '/local-bundle/bundle.js'
+
+
   return (
     <html lang="en">
       <head>
@@ -32,7 +42,7 @@ export default function RootLayout({ children }) {
           strategy="beforeInteractive"
         />
         <Script
-          src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js"
+          src={bundleSrc}
           strategy="beforeInteractive"
         />
       </body>

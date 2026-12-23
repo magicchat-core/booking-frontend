@@ -2,8 +2,8 @@
 export const SAGEION_DEMO_APPS = {
   demo1: {
     SAGEION_APP_NAME: "app1",
-    SAGEION_APP_ID: "APP-mxf1sg78-mrk22r",
-    SAGEION_API_KEY: "cGV0cHVqYV9fU0VQUkFUT1JfX2FwcDE=",
+    SAGEION_APP_ID: "APP-mxt39vlt-ip4flk",
+    SAGEION_API_KEY: "VEVOLTBLVlJHX19TRVBSQVRPUl9fQVBQLW14dDM5dmx0LWlwNGZsaw==",
     SAGEION_REGION: "US",
     // API_BASE_URL: "https://squeeze-ankle-stalemate.ngrok-free.dev/api",
     API_BASE_URL: "http://122.160.157.99:3001/api",

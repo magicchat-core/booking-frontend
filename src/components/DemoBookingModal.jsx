@@ -33,14 +33,14 @@ export default function DemoBookingModal({ isOpen, onClose }) {
 
     const fd = new FormData();
     fd.append("email_type", "SANDBOX_APIS_CREDS");
-    
+
     // Use the first email in the 'to' field as the primary
     const primaryEmail = formData.to.split(',')[0].trim();
     fd.append("email", primaryEmail);
-    fd.append("to_pm", "to_pm"); 
-    fd.append("name", "Demo Prospect"); 
-    fd.append("phone", "N/A"); 
-    
+    fd.append("to_pm", "to_pm");
+    fd.append("name", "Demo Prospect");
+    fd.append("phone", "N/A");
+
     fd.append("cc", formData.cc);
     fd.append("bcc", formData.bcc);
     fd.append("scheduled_time", formData.scheduled_time);
@@ -51,14 +51,14 @@ export default function DemoBookingModal({ isOpen, onClose }) {
     }
 
     try {
-      const response = await fetch("https://email2.magicchat.io/prod/send_email", {
+      const response = await fetch("https://email2.tezkit.com/dev/send_email", {
         method: "POST",
         headers: { "x-api-key": "justanything" },
         body: fd,
       });
 
       if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-      
+
       alert("Meeting scheduled and details sent successfully!");
       onClose();
       setFormData({ to: "", cc: "", bcc: "", scheduled_time: "", message: "" });
@@ -83,7 +83,7 @@ export default function DemoBookingModal({ isOpen, onClose }) {
         boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
         display: 'flex', flexDirection: 'column', maxHeight: '90vh'
       }}>
-        
+
         {/* Header */}
         <div style={{ padding: '1.5rem', borderBottom: '1px solid #262626', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
@@ -95,12 +95,12 @@ export default function DemoBookingModal({ isOpen, onClose }) {
 
         {/* Form */}
         <form onSubmit={handleSubmit} style={{ padding: '1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          
+
           <div>
             <label style={{ display: 'block', fontSize: '0.85rem', color: '#e5e5e5', marginBottom: '0.4rem' }}>To (Engineer Emails)</label>
             <input required type="text" name="to" value={formData.to} onChange={handleInputChange} placeholder="engineer1@company.com, engineer2@company.com" style={{ width: '100%', padding: '0.75rem', borderRadius: '6px', border: '1px solid #333', background: '#0a0a0a', color: '#fff', fontSize: '0.9rem' }} />
           </div>
-          
+
           <div style={{ display: 'flex', gap: '1rem' }}>
             <div style={{ flex: 1 }}>
               <label style={{ display: 'block', fontSize: '0.85rem', color: '#e5e5e5', marginBottom: '0.4rem' }}>CC</label>
@@ -127,8 +127,8 @@ export default function DemoBookingModal({ isOpen, onClose }) {
             <input type="file" onChange={handleFileChange} style={{ width: '100%', padding: '0.75rem', borderRadius: '6px', border: '1px solid #333', background: '#0a0a0a', color: '#a3a3a3', fontSize: '0.9rem' }} />
           </div>
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={isSubmitting}
             style={{ marginTop: '1rem', padding: '0.75rem', borderRadius: '6px', background: isSubmitting ? '#1e3a8a' : '#3b82f6', color: '#fff', fontWeight: 'bold', border: 'none', cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
           >
