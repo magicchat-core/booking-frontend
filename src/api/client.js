@@ -91,9 +91,25 @@ export function saveSession(data) {
   const user_id = data.user_id || data.user?.id;
   const email = data.email || data.user?.email;
   const role = data.role || data.user?.role;
+  const user_hash = data.user_hash; // be's signature of user_id, for the Sageion widget
 
   localStorage.setItem(TOKEN_KEY, token);
-  localStorage.setItem(USER_KEY, JSON.stringify({ user_id, email, role }));
+  localStorage.setItem(USER_KEY, JSON.stringify({ user_id, email, role, user_hash }));
+}
+
+// Sessions saved before be signed user ids have no user_hash: get it once from /auth/profile.
+// Any failure (even a 401, which must not send a public page to /login) leaves the session as it is.
+export async function withUserHash(user) {
+  if (!user?.user_id || user.user_hash) return user;
+  try {
+    const { data, status } = await api.get('/auth/profile', { timeout: 3000, validateStatus: () => true });
+    if (status !== 200 || data?.user_id !== user.user_id || !data.user_hash) return user;
+    const signed = { ...user, user_hash: data.user_hash };
+    localStorage.setItem(USER_KEY, JSON.stringify(signed));
+    return signed;
+  } catch {
+    return user;
+  }
 }
 
 export function clearSession() {

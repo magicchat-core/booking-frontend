@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useMemo, useState, useEffect } from 'react';
-import { currentUser, saveSession, clearSession } from './client';
+import { currentUser, saveSession, clearSession, withUserHash } from './client';
 import api from './client';
 
 const AuthContext = createContext(null);
@@ -12,14 +12,16 @@ export function AuthProvider({ children }) {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    setUser(currentUser());
-    setLoaded(true); // ← hydration complete
+    withUserHash(currentUser()).then((u) => {
+      setUser(u);
+      setLoaded(true); // ← hydration complete
+    });
   }, []);
 
   async function login(email, password) {
     const { data } = await api.post('/auth/login', { email, password });
     saveSession(data);
-    setUser({ user_id: data.user_id, email: data.email, role: data.role });
+    setUser({ user_id: data.user_id, email: data.email, role: data.role, user_hash: data.user_hash });
     return data;
   }
 
@@ -33,7 +35,7 @@ export function AuthProvider({ children }) {
   async function register(email, password, otp) {
     const { data } = await api.post('/auth/register', { email, password, otp });
     saveSession(data);
-    setUser({ user_id: data.user_id, email: data.email, role: data.role });
+    setUser({ user_id: data.user_id, email: data.email, role: data.role, user_hash: data.user_hash });
     return data;
   }
 

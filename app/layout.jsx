@@ -78,7 +78,7 @@ function SageionMount() {
       console.log('[Sageion] mounted globally');
 
       // Initial uid push (may be null for anonymous)
-      handleRef.current.updateUid(user?.user_id ?? null);
+      handleRef.current.updateUid(user?.user_id ?? null, { userHash: user?.user_hash });
     } catch (err) {
       console.error('[Sageion] mount failed:', err);
     }
@@ -96,8 +96,8 @@ function SageionMount() {
   useEffect(() => {
     if (!loaded) return;
     if (!handleRef.current) return;
-    handleRef.current.updateUid(user?.user_id ?? null);
-  }, [user?.user_id, loaded]);
+    handleRef.current.updateUid(user?.user_id ?? null, { userHash: user?.user_hash });
+  }, [user?.user_id, user?.user_hash, loaded]);
 
   return null;
 }
