@@ -1,9 +1,10 @@
 // app/layout.jsx
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
 import { AuthProvider, useAuth } from '@/api/AuthContext';
+import api from '@/api/client';
 import { getSageionApp } from '@/config/sageionDemos';
 import './globals.css';
 
@@ -50,15 +51,46 @@ export default function RootLayout({ children }) {
   );
 }
 
+// The signature be makes for the signed-in user, so Sageion knows the uid is really theirs.
+// Any failure gives undefined (the widget then names the user unsigned); validateStatus keeps a
+// 401 here from sending a public page to /login.
+async function fetchUserHash(uid) {
+  try {
+    const { data, status } = await api.get('/sageion/identity', { timeout: 5000, validateStatus: () => true });
+    return status === 200 && data?.user_id === uid ? data.user_hash : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 // ⭐ Global SDK mount — runs once, wraps every route (app + public).
 function SageionMount() {
   const { user, loaded } = useAuth();
+  const uid = user?.user_id ?? null;
+  // Who the widget should act for: { uid, userHash }. null until known, so the widget starts
+  // with the signed uid instead of connecting once without it.
+  const [identity, setIdentity] = useState(null);
   const handleRef = useRef(null);
-  const mountedRef = useRef(false);
+  const ready = identity !== null;
 
+  // Whenever the user changes (page load / login / logout / switch), get the signature.
   useEffect(() => {
     if (!loaded) return;
-    if (mountedRef.current) return;
+    if (!uid) {
+      setIdentity({ uid: null });
+      return;
+    }
+    let current = true;
+    fetchUserHash(uid).then((userHash) => {
+      if (current) setIdentity({ uid, userHash });
+    });
+    return () => {
+      current = false;
+    };
+  }, [uid, loaded]);
+
+  useEffect(() => {
+    if (!ready) return;
     if (typeof window === 'undefined' || !window.sageion_os) return;
 
     const appConfig = getSageionApp('demo1');
@@ -74,11 +106,7 @@ function SageionMount() {
         region: appConfig.SAGEION_REGION,
         match: '/', // live on every route
       });
-      mountedRef.current = true;
       console.log('[Sageion] mounted globally');
-
-      // Initial uid push (may be null for anonymous)
-      handleRef.current.updateUid(user?.user_id ?? null, { userHash: user?.user_hash });
     } catch (err) {
       console.error('[Sageion] mount failed:', err);
     }
@@ -88,16 +116,14 @@ function SageionMount() {
         handleRef.current.unmount();
         handleRef.current = null;
       }
-      mountedRef.current = false;
     };
-  }, [loaded]);
+  }, [ready]);
 
-  // Whenever the user changes (login / logout / switch), push the uid.
+  // Runs after the mount above, then on every change (null uid = anonymous).
   useEffect(() => {
-    if (!loaded) return;
-    if (!handleRef.current) return;
-    handleRef.current.updateUid(user?.user_id ?? null, { userHash: user?.user_hash });
-  }, [user?.user_id, user?.user_hash, loaded]);
+    if (!identity || !handleRef.current) return;
+    handleRef.current.updateUid(identity.uid, { userHash: identity.userHash });
+  }, [identity]);
 
   return null;
 }
