@@ -1,9 +1,9 @@
 
 export const SAGEION_DEMO_APPS = {
   demo1: {
-    SAGEION_APP_NAME: "app1",
-    SAGEION_APP_ID: "APP-mxt39vlt-ip4flk",
-    SAGEION_API_KEY: "VEVOLTBLVlJHX19TRVBSQVRPUl9fQVBQLW14dDM5dmx0LWlwNGZsaw==",
+    SAGEION_APP_NAME: "restaurant-assistant",
+    SAGEION_APP_ID: "APP-my3f8ktk-mb75ef",
+    SAGEION_API_KEY: "VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15M2Y4a3RrLW1iNzVlZg==",
     SAGEION_REGION: "US",
     // API_BASE_URL: "https://squeeze-ankle-stalemate.ngrok-free.dev/api",
     API_BASE_URL: "http://122.160.157.99:3001/api",
