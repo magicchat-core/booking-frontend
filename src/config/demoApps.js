@@ -6,6 +6,7 @@ export const DEMO_APPS = {
   demo_3: { appId: 'APP-my3zgsdr-v9yewm', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15M3pnc2RyLXY5eWV3bQ==', region: 'US' },
   demo_4: { appId: 'APP-my41asos-5qjcwn', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15NDFhc29zLTVxamN3bg==', region: 'US' },
   demo_5: { appId: 'APP-my41q8ze-z7b93x', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15NDFxOHplLXo3YjkzeA==', region: 'US' },
+  demo_6: { appId: 'APP-my421flb-vzvqt4', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15NDIxZmxiLXZ6dnF0NA==', region: 'US' },
 };
 
 // The most advanced demo so far.
