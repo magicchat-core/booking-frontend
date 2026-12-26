@@ -439,20 +439,6 @@ input:focus, select:focus { outline: none; border-color: var(--brand); }
   }
 }
 
-/* ---------- Safe-area for the floating Sageion bubble ---------- */
-/* Sageion mounts its bubble to document.body, bottom-right. On iOS
-   the home indicator overlaps it; nudge it up a touch so it stays
-   tappable. This targets the SDK's known id prefix only. */
-@supports (padding: max(0px)) {
-  body {
-    padding-bottom: env(safe-area-inset-bottom, 0);
-  }
-  [id^="chat_modal_opener__"] {
-    bottom: max(24px, env(safe-area-inset-bottom, 0px) + 12px) !important;
-    right: max(24px, env(safe-area-inset-right, 0px) + 12px) !important;
-  }
-}
-
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
