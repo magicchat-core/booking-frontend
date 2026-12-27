@@ -1,7 +1,10 @@
 # TODO
 
 Reference CRM frontend (Demo1 booking app) that mounts the Sageion widget.
-Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-7.
+Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-8.
+
+- [x] CRMFE-7 `npm run dev:stack` uses the Sageion on this machine (qchat/dev): its chat script and one local app for all demos, from
+      `.env.dev-stack`. The published page is unchanged (feat/crmfe-7-dev-stack, 2026-12-28)
 
 ## Demos screen
 - [x] CRMFE-5 `/` lists all ten demo videos, each opens on its own page (`/demos/demo_N`) with that demo's chat; the list has the

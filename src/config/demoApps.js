@@ -2,8 +2,15 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL
   || (process.env.NODE_ENV === 'development' ? 'http://localhost:3001' : 'https://booking-backend-1-qgrd.onrender.com');
 
+// The chat's script. npm run dev:stack takes it from the Sageion on this machine, which has to be named on the script tag
+// (data-sageion-base): the chat never takes an address on localhost by itself.
+export const SAGEION_URL = process.env.NEXT_PUBLIC_SAGEION_URL || undefined;
+export const WIDGET_URL = SAGEION_URL
+  ? `${SAGEION_URL}/vendor/ssc/bundle.js`
+  : 'https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js';
+
 // The Sageion app of each demo. Both values are public: they are meant for the page.
-export const DEMO_APPS = {
+const PUBLISHED_APPS = {
   demo_0: { appId: 'APP-my3u7ef2-36ce1d', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15M3U3ZWYyLTM2Y2UxZA==', region: 'US' },
   demo_1: { appId: 'APP-my3xrusz-1w1kls', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15M3hydXN6LTF3MWtscw==', region: 'US' },
   demo_2: { appId: 'APP-my3ypeoq-ni6ynv', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15M3lwZW9xLW5pNnludg==', region: 'US' },
@@ -16,6 +23,12 @@ export const DEMO_APPS = {
   demo_9: { appId: 'APP-my47uy0t-mokxv0', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15NDd1eTB0LW1va3h2MA==', region: 'US' },
 };
 
+// npm run dev:stack: one local app takes the place of all of them.
+const LOCAL_APP = process.env.NEXT_PUBLIC_SAGEION_APP_ID
+  && { appId: process.env.NEXT_PUBLIC_SAGEION_APP_ID, apiKey: process.env.NEXT_PUBLIC_SAGEION_CLIENT_SECRET, region: 'US' };
+export const DEMO_APPS = LOCAL_APP
+  ? Object.fromEntries(Object.keys(PUBLISHED_APPS).map((demo) => [demo, LOCAL_APP]))
+  : PUBLISHED_APPS;
 
 // The most advanced demo so far.
 export const LATEST_DEMO = Object.keys(DEMO_APPS).at(-1);
