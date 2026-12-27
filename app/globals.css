@@ -449,3 +449,17 @@ input:focus, select:focus { outline: none; border-color: var(--brand); }
   }
   .chat-msg.pending .chat-text::after { content: "…"; }
 }
+
+/* Demos: the list and one demo */
+.demos-top .brand { display: block; margin: 0 auto 0 0; }
+.demos { max-width: 1100px; margin: 0 auto; padding: 28px 24px 96px; }
+.demos-list { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); margin-top: 24px; }
+.demo-card { margin: 0; padding: 14px; }
+.demo-card:hover, .demo-card:focus-visible { border-color: var(--brand); }
+.demo-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 10px; }
+.demo-card h3 { margin: 4px 0 6px; }
+.demo-card p { margin: 0; font-size: 0.9rem; }
+.demo-video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.demo-link { color: var(--brand); text-decoration: underline; }
+.demo-steps { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; color: var(--brand); }
+.demo-next { margin-left: auto; text-align: right; }

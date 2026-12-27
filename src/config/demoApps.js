@@ -14,3 +14,13 @@ export const DEMO_APPS = {
 
 // The most advanced demo so far.
 export const LATEST_DEMO = Object.keys(DEMO_APPS).at(-1);
+
+// Which demo's chat belongs on a page: the list has the latest one, a demo page has its own,
+// and the CRM pages keep the one that was opened last.
+export function demoFor(pathname) {
+  const opened = pathname.match(/^\/demos\/(demo_\d+)/)?.[1];
+  if (pathname === '/') sessionStorage.removeItem('demo');
+  else if (DEMO_APPS[opened]) sessionStorage.setItem('demo', opened);
+  const demo = sessionStorage.getItem('demo');
+  return DEMO_APPS[demo] ? demo : LATEST_DEMO;
+}
