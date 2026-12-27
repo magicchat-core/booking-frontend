@@ -1,20 +1,5 @@
-// app/demos/[id]/page.jsx
-import { getAllDemos, getDemo } from "@/demos";
-import DemoView from "./DemoView";
+import DemoDetail from '@/views/DemoDetail';
+import { DEMOS } from '@/config/demos';
 
-export function generateStaticParams() {
-  const demos = getAllDemos();
-  return demos.map((demo) => ({
-    id: demo.id,
-  }));
-}
-
-export default function Page({ params }) {
-  const demo = getDemo(params.id);
-  
-  if (!demo) {
-    return <div style={{ padding: '2rem', color: 'white' }}>Demo not found</div>;
-  }
-
-  return <DemoView demo={demo} />;
-}
+export function generateStaticParams() { return DEMOS.map(({ id }) => ({ id })); }
+export default function Page({ params }) { return <DemoDetail id={params.id} />; }
