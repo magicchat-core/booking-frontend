@@ -1,3 +1,7 @@
+// Where the CRM's own backend (be) is. NEXT_PUBLIC_API_URL, set when the page is built or started, wins.
+export const API_URL = process.env.NEXT_PUBLIC_API_URL
+  || (process.env.NODE_ENV === 'development' ? 'http://localhost:3001' : 'https://booking-backend-1-qgrd.onrender.com');
+
 // The Sageion app of each demo. Both values are public: they are meant for the page.
 export const DEMO_APPS = {
   demo_0: { appId: 'APP-my3u7ef2-36ce1d', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15M3U3ZWYyLTM2Y2UxZA==', region: 'US' },
@@ -11,6 +15,7 @@ export const DEMO_APPS = {
   demo_8: { appId: 'APP-my47lvf2-jjfb82', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15NDdsdmYyLWpqZmI4Mg==', region: 'US' },
   demo_9: { appId: 'APP-my47uy0t-mokxv0', apiKey: 'VEVOLThNM0QyX19TRVBSQVRPUl9fQVBQLW15NDd1eTB0LW1va3h2MA==', region: 'US' },
 };
+
 
 // The most advanced demo so far.
 export const LATEST_DEMO = Object.keys(DEMO_APPS).at(-1);

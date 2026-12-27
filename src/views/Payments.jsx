@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import api from '../api/client';
+import { API_URL } from '@/config/demoApps';
 
 export default function Payments() {
     const [pos, setPOs] = useState({ purchase_orders: [] });
@@ -63,10 +64,7 @@ export default function Payments() {
             return;
         }
 
-        // Use the correct backend base URL
-        // (If NEXT_PUBLIC_API_URL is not set, default to your IP)
-        const base = process.env.NEXT_PUBLIC_API_URL || 'http://122.160.157.99:3001';
-        const url = `${base}/po-payment?po_ids=${encodeURIComponent(selected.join(','))}&token=${encodeURIComponent(token)}`;
+        const url = `${API_URL}/po-payment?po_ids=${encodeURIComponent(selected.join(','))}&token=${encodeURIComponent(token)}`;
 
         window.open(url, '_blank');
     }
