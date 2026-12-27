@@ -1,12 +1,13 @@
 # TODO
 
 Reference CRM frontend (Demo1 booking app) that mounts the Sageion widget.
-Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-6.
+Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-7.
 
 ## Demos screen
 - [x] CRMFE-5 `/` lists all ten demo videos, each opens on its own page (`/demos/demo_N`) with that demo's chat; the list has the
       chat of the last demo (feat/crmfe-5-demos-screen, 2026-12-27)
-- [ ] see CRMBE-17 (this repo: build with the https address of be, else the published page cannot sign anyone in)
+- [x] CRMFE-6 One address for be, `API_URL` in `src/config/demoApps.js`: Render when published, localhost:3001 under `npm run dev`,
+      or NEXT_PUBLIC_API_URL. The published page called plain http, which browsers block (fix/crmfe-6-api-url, 2026-12-27)
 
 ## Branches
 - [ ] CRMFE-1 Uncommitted work in the local checkout (`demo1_before_sageion`): `app/layout.jsx`,

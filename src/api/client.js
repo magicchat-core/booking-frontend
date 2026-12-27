@@ -1,13 +1,11 @@
 import axios from 'axios';
+import { API_URL } from '@/config/demoApps';
 
 export const TOKEN_KEY = 'crm_token';
 export const USER_KEY = 'crm_user';
 
-// The CRM's own backend.
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_full_URL || 'http://122.160.157.99:3001';
-
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: API_URL,
   headers: { 'Content-Type': 'application/json' },
 });
 
