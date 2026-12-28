@@ -4,6 +4,8 @@
 import Script from 'next/script';
 import { AuthProvider } from '@/api/AuthContext';
 import SageionChat from '@/components/SageionChat';
+import WakeServer from '@/components/WakeServer';
+import { SAGEION_URL, WIDGET_URL } from '@/config/demoApps';
 import './globals.css';
 
 export default function RootLayout({ children }) {
@@ -23,8 +25,9 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           {children}
           <SageionChat />
+          <WakeServer />
         </AuthProvider>
-        <Script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js" strategy="beforeInteractive" />
+        <Script src={WIDGET_URL} data-sageion-base={SAGEION_URL} strategy="beforeInteractive" />
       </body>
     </html>
   );

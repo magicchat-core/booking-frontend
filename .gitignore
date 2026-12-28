@@ -31,3 +31,6 @@ public/local-bundle
 
 # Dependencies
 /node_modules
+
+# npm run dev:stack
+.env.dev-stack

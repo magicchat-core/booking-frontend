@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/api/AuthContext';
+import { WakingNote } from '@/components/WakeServer';
 import api from '@/api/client';
 
 function RegisterForm() {
@@ -67,6 +68,7 @@ function RegisterForm() {
         <button className="btn btn-primary" disabled={busy}>
           {busy ? 'Sending Code…' : 'Send Verification Code'}
         </button>
+        <WakingNote busy={busy} />
 
         <Link 
           href={`/login?redirect=${encodeURIComponent(redirectUrl)}`} 

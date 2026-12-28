@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/api/AuthContext';
+import { WakingNote } from '@/components/WakeServer';
 
 // Next.js requires useSearchParams to be wrapped in Suspense
 function VerifyOtpContent() {
@@ -71,6 +72,7 @@ function VerifyOtpContent() {
         <button className="btn btn-primary" disabled={busy || otp.length !== 6 || !password}>
           {busy ? 'Verifying…' : 'Verify & Create Account'}
         </button>
+        <WakingNote busy={busy} />
 
         <button 
           type="button" 
