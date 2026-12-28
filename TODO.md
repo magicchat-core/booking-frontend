@@ -13,14 +13,19 @@ Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: 
       or NEXT_PUBLIC_API_URL. The published page called plain http, which browsers block (fix/crmfe-6-api-url, 2026-12-27)
 
 ## Branches
-- [ ] CRMFE-1 Uncommitted work in the local checkout (`demo1_before_sageion`): `app/layout.jsx`,
+- [x] CRMFE-1 Uncommitted work in the local checkout (`demo1_before_sageion`): `app/layout.jsx`,
       `DemoBookingModal.jsx`, `sageionDemos.js`, `package-lock.json`, and untracked
       `app/(public)/local-bundle/`: commit what is wanted (not the `*.hot-update.js` files).
-- [ ] CRMFE-2 Merge `feat/signed-identity` (pass the backend's `user_hash` to the widget) into
+      Closed 2026-12-28: Out of date: the checkout is clean and those files are gone since the demos were rebuilt (CRMFE-5).
+      Six old stashes are still there.
+- [x] CRMFE-2 Merge `feat/signed-identity` (pass the backend's `user_hash` to the widget) into
       `demo1_after_sageion` (with CRMBE-3).
+      Closed 2026-12-28: Out of date: the current page signs the user (CRMBE-2).
 
 ## Follow-ups
-- [ ] CRMFE-3 The demo loads the widget from `dev-ssc-client-cdns` / `prod-ssc-client-cdns` (layout.jsx);
+- [x] CRMFE-3 The demo loads the widget from `dev-ssc-client-cdns` / `prod-ssc-client-cdns` (layout.jsx);
       that build is from Dec 6. Re-test once the new bundle is published (see P2A-2, CC-2).
-- [ ] CRMFE-4 `SAGEION_API_KEY` in `sageionDemos.js` is the browser key (tenant + app id, not a secret):
+      Closed 2026-12-28: The page loads the prod widget, and all ten demos were filmed with it.
+- [x] CRMFE-4 `SAGEION_API_KEY` in `sageionDemos.js` is the browser key (tenant + app id, not a secret):
       fine in page code, but never put the app's client secret or rest_api_key there.
+      Closed 2026-12-28: Not a task but a rule to keep.
