@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/api/AuthContext';
+import { WakingNote } from '@/components/WakeServer';
 
 function LoginForm() {
   const { login } = useAuth();
@@ -62,6 +63,7 @@ function LoginForm() {
         <button className="btn btn-primary" disabled={busy}>
           {busy ? '…' : 'Sign in'}
         </button>
+        <WakingNote busy={busy} />
 
         {/* ⭐ Link to dedicated register page, passing the redirect param */}
         <Link 

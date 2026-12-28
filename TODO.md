@@ -1,8 +1,11 @@
 # TODO
 
 Reference CRM frontend (Demo1 booking app) that mounts the Sageion widget.
-Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-8.
+Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-9.
 
+- [x] CRMFE-8 The live server (Render) sleeps after 15 quiet minutes. A page now wakes it (GET /health) when it opens, when someone
+      returns to the tab or types, at most once in 10 minutes; the sign-in forms say so when it is slow (feat/crmfe-8-wake-server,
+      2026-12-29). The server's own limits: CRMBE-19
 - [x] CRMFE-7 `npm run dev:stack` uses the Sageion on this machine (qchat/dev): its chat script and one local app for all demos, from
       `.env.dev-stack`. The published page is unchanged (feat/crmfe-7-dev-stack, 2026-12-28)
 
