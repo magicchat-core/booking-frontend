@@ -5,7 +5,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/api/AuthContext';
 
 const nav = [
-  { to: '/',                      label: 'Demos' },
   { to: '/owner',                 label: 'Running Tables' },
   { to: '/owner/menu',            label: 'Menu' },
   { to: '/owner/inventory',       label: 'Inventory' },
@@ -33,7 +32,7 @@ export default function Layout({ children }) {
         </Link>
         <nav>
           {nav.map((n) => {
-            const active = n.to === '/' ? pathname === '/' : pathname.startsWith(n.to);
+            const active = n.to === '/owner' ? pathname === '/owner' : pathname.startsWith(n.to);
             return (
               <Link key={n.to} href={n.to} className={active ? 'nav-link active' : 'nav-link'}>
                 {n.label}

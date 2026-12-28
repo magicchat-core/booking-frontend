@@ -4,13 +4,13 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev -p 5173",
+    "dev:stack": "node --env-file=.env.dev-stack node_modules/next/dist/bin/next dev -p 5173",
     "build": "next build",
     "start": "next start -p 5173",
     "lint": "next lint",
-    "devserve":"npx serve@latest out -p 5173"
+    "devserve": "npx serve@latest out -p 5173"
   },
   "dependencies": {
-    "@kanketsu/youtube-embed": "^0.1.0",
     "axios": "^1.7.9",
     "next": "^14.2.15",
     "react": "^18.3.1",
