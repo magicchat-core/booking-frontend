@@ -44,6 +44,7 @@ export default function Layout({ children }) {
       <div className="main">
         <header className="topbar">
           <span className="who">{user?.email} <em>({user?.role})</em></span>
+          <Link href="/owner/password" className="btn btn-ghost" style={{ textDecoration: 'none' }}>Change password</Link>
           <button className="btn btn-ghost" onClick={handleLogout}>Log out</button>
         </header>
         <main className="content">{children}</main>

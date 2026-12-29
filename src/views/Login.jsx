@@ -64,6 +64,7 @@ function LoginForm() {
           {busy ? '…' : 'Sign in'}
         </button>
         <WakingNote busy={busy} />
+        <Link href="/forgot-password" style={{ textAlign: 'center', display: 'block', marginTop: 10 }}>Forgot password?</Link>
 
         {/* ⭐ Link to dedicated register page, passing the redirect param */}
         <Link 

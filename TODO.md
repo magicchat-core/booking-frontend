@@ -3,10 +3,8 @@
 Reference CRM frontend (Demo1 booking app) that mounts the Sageion widget.
 Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-10.
 
-- [ ] CRMFE-9 Forgot password and change password   (needs CRMBE-20)
-      - "Forgot password?" on the sign-in page: email, then code and new password, then signed in or back to sign-in
-      - "Change password" for a signed-in user: current password, new password
-      - clear messages for a wrong or old code, "send again", and the waking note of CRMFE-8
+- [x] CRMFE-9 "Forgot password?" on the sign-in page (email, code and new password, then signed in) and "Change password" for a signed-in
+      user (feat/crmfe-9-password-reset, 2026-12-29). Publish after the server has CRMBE-20
 - [x] CRMFE-8 The live server (Render) sleeps after 15 quiet minutes. A page now wakes it (GET /health) when it opens, when someone
       returns to the tab or types, at most once in 10 minutes; the sign-in forms say so when it is slow (feat/crmfe-8-wake-server,
       2026-12-29). The server's own limits: CRMBE-19
