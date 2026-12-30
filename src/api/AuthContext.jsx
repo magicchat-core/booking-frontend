@@ -37,13 +37,25 @@ export function AuthProvider({ children }) {
     return data;
   }
 
+  const forgotPassword = (email) => api.post('/auth/forgot-password', { email });
+
+  // Both answer with a new sign-in: the password change ended the older ones.
+  async function newPassword(path, body) {
+    const { data } = await api.post(path, body);
+    saveSession(data);
+    setUser({ user_id: data.user_id, email: data.email, role: data.role });
+  }
+  const resetPassword = (email, code, password) => newPassword('/auth/reset-password', { email, code, new_password: password });
+  const changePassword = (current, password) =>
+    newPassword('/auth/change-password', { current_password: current, new_password: password });
+
   function logout() {
     clearSession();
     setUser(null);
   }
 
   const value = useMemo(
-    () => ({ user, loaded, login, register, sendOtp, logout }),
+    () => ({ user, loaded, login, register, sendOtp, forgotPassword, resetPassword, changePassword, logout }),
     [user, loaded],
   );
 
