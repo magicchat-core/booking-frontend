@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/api/AuthContext';
 import api from '@/api/client';
@@ -19,13 +18,15 @@ function openChat() {
 }
 
 // On the CRM pages, for someone who came to try a demo: what to ask, and the way to the next one.
-export default function DemoGuide() {
+export default function DemoGuide({ onDecided }) {
   const { user } = useAuth();
   const pathname = usePathname();
   const [demo, setDemo] = useState(null);
   const needsOrder = Boolean(demo?.try.some((text) => text.includes('{order}')));
   const [order, setOrder] = useState(); // everyone has their own orders; null: none yet
   const [note, setNote] = useState('');
+  const [waiting, setWaiting] = useState(null); // demo.decides: the order the chat waits for
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => { setDemo(DEMOS.find((d) => d.id === openedDemo()) ?? null); }, [pathname]);
 
@@ -45,6 +46,30 @@ export default function DemoGuide() {
     }).catch(() => {});
   }, [user, needsOrder]);
 
+  // The chat waits ten minutes for a decision, so an older order is nobody's any more.
+  useEffect(() => {
+    if (!user || !demo?.decides) return undefined;
+    let gone = false;
+    const look = () => document.visibilityState === 'visible' && api.get('/purchase-orders', { validateStatus: () => true }).then(({ data }) => {
+      const open = (data?.purchase_orders ?? []).find((o) => o.status === 'pending_supplier' && Date.now() - new Date(o.created_at) < 600000);
+      if (!gone) setWaiting(open ?? null);
+    }).catch(() => {});
+    look();
+    const timer = setInterval(look, 4000);
+    return () => { gone = true; clearInterval(timer); };
+  }, [user, demo]);
+
+  async function decide(approved) {
+    setBusy(true);
+    try {
+      await api.patch(`/purchase-orders/${waiting.po_id}/approve`, { approved });
+      setNote(`${approved ? 'Approved' : 'Rejected'}. Look at the chat: it goes on by itself.`);
+      setWaiting(null);
+      onDecided?.();
+    } catch { setNote('That did not work. Please try again.'); }
+    setBusy(false);
+  }
+
   async function ask(text) {
     const copied = await navigator.clipboard.writeText(text).then(() => true, () => false);
     if (!openChat()) setNote('The chat is still loading. Try again in a moment.');
@@ -58,7 +83,16 @@ export default function DemoGuide() {
       <h2 id="guide-title">{demo.title}</h2>
       {demo.look && <p>The chat is at the bottom right. {demo.look}</p>}
       {demo.try.length > 0 && <p>Pick a sentence: we copy it and open the chat. Paste it, press Enter, and watch this page change with it.</p>}
-      {demo.then && <p>{demo.then} <Link href={demo.thenLink.page} className="demo-link">{demo.thenLink.text}</Link>, and the chat goes on by itself.</p>}
+      {demo.decides && !waiting && <p>The chat then waits for the manager, and here that is you: the buttons to decide appear in this box.</p>}
+      {waiting && (
+        <div className="guide-decide" role="status">
+          <p><strong>Order {waiting.po_id} waits for the manager. That is you.</strong> Leave the chat open and watch it go on.</p>
+          <div className="demo-actions">
+            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => decide(true)}>Approve</button>
+            <button type="button" className="btn btn-danger" disabled={busy} onClick={() => decide(false)}>Reject</button>
+          </div>
+        </div>
+      )}
       {demo.tip && <p className="small muted">{demo.tip}</p>}
       {needsOrder && order === null && (
         <p>You have no order yet. <a href={liveUrl(DEMOS.find((d) => d.id === 'demo_5'))} className="demo-link">Make one in part {partOf('demo_5')} first</a>.</p>
