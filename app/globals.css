@@ -513,6 +513,8 @@ input:focus, select:focus { outline: none; border-color: var(--brand); }
 .guide .btn { font-family: inherit; }
 .guide .guide-note { margin: 10px 0 0; color: var(--ok); }
 .guide-note:empty { display: none; }
+/* On a computer the open chat covers the right side, so the words stay on the left */
+.guide-decide { max-width: 560px; margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--brand); border-radius: 8px; }
 
 /* From demo to demo */
 .slider { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
