@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/api/AuthContext';
 import api from '@/api/client';
@@ -57,6 +58,8 @@ export default function DemoGuide() {
       <h2 id="guide-title">{demo.title}</h2>
       {demo.look && <p>The chat is at the bottom right. {demo.look}</p>}
       {demo.try.length > 0 && <p>Pick a sentence: we copy it and open the chat. Paste it, press Enter, and watch this page change with it.</p>}
+      {demo.then && <p>{demo.then} <Link href={demo.thenLink.page} className="demo-link">{demo.thenLink.text}</Link>, and the chat goes on by itself.</p>}
+      {demo.tip && <p className="small muted">{demo.tip}</p>}
       {needsOrder && order === null && (
         <p>You have no order yet. <a href={liveUrl(DEMOS.find((d) => d.id === 'demo_5'))} className="demo-link">Make one in part {partOf('demo_5')} first</a>.</p>
       )}
