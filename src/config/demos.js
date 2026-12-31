@@ -1,6 +1,7 @@
 // The demo videos, in course order. The app behind each one is in demoApps.js, under the same id.
 // try: what to type in the chat; {order} becomes an open order of the signed-in user. page: the CRM page that shows the same data.
 // look: instead of try, when there is nothing to ask yet.
+// then, thenLink: what to do after asking, and the page for it. tip: when it does not go as expected.
 const ALL = [
   {
     id: 'demo_0',
@@ -82,6 +83,9 @@ const ALL = [
     video: '-hV_ciAsMEM',
     page: '/owner/inventory',
     try: ['Reorder rice', 'Reorder chicken'],
+    then: 'The chat then waits for the manager, and here that is you:',
+    thenLink: { page: '/owner/purchase-orders', text: 'approve the new order on Purchase Orders' },
+    tip: 'Nothing was ordered? Then there is enough in stock: press Adjust in the list, enter a minus number like -10, and ask again.',
   },
   {
     id: 'demo_10',
