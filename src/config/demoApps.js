@@ -3,6 +3,7 @@ export const DEMO_APPS = {
   demo_0: { appId: 'APP-myaiz4pu-n72ewf', apiKey: '<your client secret>', region: 'US' },
   demo_1: { appId: 'APP-myalb9c7-7dkf3e', apiKey: '<your client secret>', region: 'US' },
   demo_2: { appId: 'APP-myalym0p-hdkosx', apiKey: '<your client secret>', region: 'US' },
+  demo_3: { appId: 'APP-myamndx9-rfqbzw', apiKey: '<your client secret>', region: 'US' },
 };
 
 // The most advanced demo so far.
