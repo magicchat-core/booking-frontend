@@ -24,7 +24,7 @@ export default function DemoDetail({ id }) {
             <li><strong>{demo.look ? 'Look at the chat.' : 'Ask in the chat.'}</strong> <span className="muted">{demo.look ?? 'The sentence is ready for you:'}</span>
               {demo.try.map((text) => <q key={text}>{text.replace('{order}', 'PO-…')}</q>)}
             </li>
-            {demo.then && <li><strong>Decide in the CRM.</strong> <span className="muted">{demo.then} {demo.thenLink.text}, and the chat goes on by itself.</span></li>}
+            {demo.decides && <li><strong>Decide in the CRM.</strong> <span className="muted">The chat waits for the manager, and here that is you: press Approve on the page, and the chat goes on by itself.</span></li>}
             <li><strong>See it in the CRM.</strong> <span className="muted">The chat and the page use the same data.</span></li>
           </ol>
           <a href={liveUrl(demo)} className="btn btn-live">Open the interactive demo</a>

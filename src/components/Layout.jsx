@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import DemoGuide from '@/components/DemoGuide';
@@ -19,6 +20,7 @@ export default function Layout({ children }) {
   const { user, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const [round, setRound] = useState(0); // a new round loads the page's data again
 
   function handleLogout() {
     logout();
@@ -48,7 +50,7 @@ export default function Layout({ children }) {
           <Link href="/owner/password" className="btn btn-ghost" style={{ textDecoration: 'none' }}>Change password</Link>
           <button className="btn btn-ghost" onClick={handleLogout}>Log out</button>
         </header>
-        <main className="content"><DemoGuide />{children}</main>
+        <main className="content"><DemoGuide onDecided={() => setRound((r) => r + 1)} /><Fragment key={round}>{children}</Fragment></main>
       </div>
     </div>
   );
