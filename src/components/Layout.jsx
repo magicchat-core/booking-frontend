@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import DemoGuide from '@/components/DemoGuide';
 import { useAuth } from '@/api/AuthContext';
 
 const nav = [
@@ -47,7 +48,7 @@ export default function Layout({ children }) {
           <Link href="/owner/password" className="btn btn-ghost" style={{ textDecoration: 'none' }}>Change password</Link>
           <button className="btn btn-ghost" onClick={handleLogout}>Log out</button>
         </header>
-        <main className="content">{children}</main>
+        <main className="content"><DemoGuide />{children}</main>
       </div>
     </div>
   );

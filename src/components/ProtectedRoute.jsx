@@ -12,7 +12,7 @@ export default function ProtectedRoute({ children }) {
   useEffect(() => {
     if (loaded && !user) {
       // ⭐ Pass the intended path so we can redirect after login
-      router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+      router.replace(`/login?redirect=${encodeURIComponent(pathname + window.location.search)}`);
     }
   }, [loaded, user, router, pathname]);
 

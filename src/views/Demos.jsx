@@ -1,23 +1,21 @@
-import { DEMOS } from '@/config/demos';
+import Challenge from '@/components/Challenge';
+import DemoList from '@/components/DemoList';
+import Welcome from '@/components/Welcome';
+import { DEMOS, FIRST_LIVE } from '@/config/demos';
 
-// Plain links on purpose: each demo has its own chat, and a chat needs a fresh page load.
 export default function Demos() {
   return (
     <>
-      <h1>Add an AI assistant to your product, step by step</h1>
+      <h1>{DEMOS.length} AI agents you can try right now</h1>
       <p className="muted">
-        Ten short videos, each with its own chat you can try. The chat on this page is the one from the last video.
+        Each one is a workflow inside this demo CRM, made from the CRM&apos;s own APIs. Use it yourself, and watch how it was built.
       </p>
-      <div className="demos-list">
-        {DEMOS.map((demo, i) => (
-          <a key={demo.id} href={`/demos/${demo.id}`} className="card demo-card">
-            <img src={`https://i.ytimg.com/vi/${demo.video}/maxresdefault.jpg`} alt="" loading="lazy" />
-            <span className="small muted">Part {i + 1}</span>
-            <h3>{demo.title}</h3>
-            <p className="muted">{demo.gain}</p>
-          </a>
-        ))}
+      <div className="demo-actions">
+        <a href={FIRST_LIVE} className="btn btn-live">Try the first one</a>
+        <Welcome />
       </div>
+      <DemoList />
+      <Challenge />
     </>
   );
 }
