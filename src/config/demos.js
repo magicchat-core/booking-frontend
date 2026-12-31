@@ -1,7 +1,7 @@
 // The demo videos, in course order. The app behind each one is in demoApps.js, under the same id.
 // try: what to type in the chat; {order} becomes an open order of the signed-in user. page: the CRM page that shows the same data.
 // look: instead of try, when there is nothing to ask yet.
-export const DEMOS = [
+const ALL = [
   {
     id: 'demo_0',
     title: 'Add an AI Chat to Your Existing Product: Login, Keys, Go Live',
@@ -84,6 +84,10 @@ export const DEMOS = [
     try: ['Reorder rice', 'Reorder chicken'],
   },
 ];
+
+// "Everything together" (finale: true) is always the last one, wherever new demos are added above.
+export const DEMOS = [...ALL.filter((demo) => !demo.finale), ...ALL.filter((demo) => demo.finale)];
+export const partOf = (id) => DEMOS.findIndex((demo) => demo.id === id) + 1;
 
 // The first one with something to ask.
 const FIRST = DEMOS.find((demo) => demo.try.length);

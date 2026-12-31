@@ -1,3 +1,5 @@
+import { DEMOS } from './demos';
+
 // Where the CRM's own backend (be) is. NEXT_PUBLIC_API_URL, set when the page is built or started, wins.
 export const API_URL = process.env.NEXT_PUBLIC_API_URL
   || (process.env.NODE_ENV === 'development' ? 'http://localhost:3001' : 'https://booking-backend-1-qgrd.onrender.com');
@@ -30,13 +32,13 @@ export const DEMO_APPS = LOCAL_APP
   ? Object.fromEntries(Object.keys(PUBLISHED_APPS).map((demo) => [demo, LOCAL_APP]))
   : PUBLISHED_APPS;
 
-// The most advanced demo so far.
-export const LATEST_DEMO = Object.keys(DEMO_APPS).at(-1);
+// The last demo on the list that has an app: "Everything together", once it is there.
+export const LATEST_DEMO = DEMOS.findLast((demo) => DEMO_APPS[demo.id]).id;
 
 // Which demo's chat belongs on a page: the list has the latest one, a demo page has its own,
 // and the CRM pages keep the one that was opened last.
 export function demoFor(pathname) {
-  const opened = pathname.match(/^\/demos\/(demo_\d+)/)?.[1] ?? new URLSearchParams(window.location.search).get('demo');
+  const opened = pathname.match(/^\/demos\/(demo_\w+)/)?.[1] ?? new URLSearchParams(window.location.search).get('demo');
   if (pathname === '/') sessionStorage.removeItem('demo');
   else if (DEMO_APPS[opened]) sessionStorage.setItem('demo', opened);
   return openedDemo() ?? LATEST_DEMO;

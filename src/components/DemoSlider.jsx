@@ -1,14 +1,20 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { DEMOS, liveUrl } from '@/config/demos';
 
-// Previous, the ten numbers, next. Plain links on purpose: each demo has its own chat, and a chat needs a fresh page load.
+// Previous, the numbers (a row that scrolls when there are many), next. Plain links on purpose: each demo has its own chat, and a chat needs a fresh page load.
 export default function DemoSlider({ id, live = false }) {
   const at = DEMOS.findIndex((demo) => demo.id === id);
   const to = (demo) => (live ? liveUrl(demo) : `/demos/${demo.id}`);
   const previous = DEMOS[at - 1];
   const next = DEMOS[at + 1];
+  const row = useRef(null);
+
+  useEffect(() => { // the current number in the middle
+    const list = row.current, now = list?.querySelector('[aria-current]')?.parentElement;
+    if (now) list.scrollLeft = now.offsetLeft - (list.clientWidth - now.clientWidth) / 2;
+  }, [at]);
 
   // The arrow keys too, but only on the video page: in the CRM they belong to its own fields.
   useEffect(() => {
@@ -27,7 +33,7 @@ export default function DemoSlider({ id, live = false }) {
       {previous
         ? <a href={to(previous)} className="btn" title={previous.title}>‹ Previous</a>
         : <span className="btn slider-off" aria-hidden="true">‹ Previous</span>}
-      <ol>
+      <ol ref={row}>
         {DEMOS.map((demo, i) => (
           <li key={demo.id}>
             <a href={to(demo)} title={demo.title} aria-label={`Part ${i + 1}: ${demo.title}`} aria-current={i === at ? 'page' : undefined}>{i + 1}</a>

@@ -6,7 +6,7 @@ import { useAuth } from '@/api/AuthContext';
 import api from '@/api/client';
 import DemoSlider from '@/components/DemoSlider';
 import { openedDemo } from '@/config/demoApps';
-import { DEMOS, liveUrl } from '@/config/demos';
+import { DEMOS, liveUrl, partOf } from '@/config/demos';
 
 const shown = (el) => el.getClientRects().length > 0;
 // The chat's own button. Clicked only while the chat is closed, so it never closes an open one.
@@ -53,12 +53,12 @@ export default function DemoGuide() {
   if (!demo) return null;
   return (
     <section className="card guide" aria-labelledby="guide-title">
-      <p className="small muted">Interactive demo, part {DEMOS.indexOf(demo) + 1} of {DEMOS.length}</p>
+      <p className="small muted">Interactive demo, part {partOf(demo.id)} of {DEMOS.length}</p>
       <h2 id="guide-title">{demo.title}</h2>
       {demo.look && <p>The chat is at the bottom right. {demo.look}</p>}
       {demo.try.length > 0 && <p>Pick a sentence: we copy it and open the chat. Paste it, press Enter, and watch this page change with it.</p>}
       {needsOrder && order === null && (
-        <p>You have no order yet. <a href={liveUrl(DEMOS.find((d) => d.id === 'demo_5'))} className="demo-link">Make one in part 6 first</a>.</p>
+        <p>You have no order yet. <a href={liveUrl(DEMOS.find((d) => d.id === 'demo_5'))} className="demo-link">Make one in part {partOf('demo_5')} first</a>.</p>
       )}
       <div className="demo-actions">
         {demo.try.map((said) => (

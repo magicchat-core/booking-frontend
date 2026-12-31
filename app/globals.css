@@ -516,7 +516,9 @@ input:focus, select:focus { outline: none; border-color: var(--brand); }
 
 /* From demo to demo */
 .slider { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
-.slider ol { flex: 1; display: flex; justify-content: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.slider ol { position: relative; flex: 0 1 auto; min-width: 0; display: flex; gap: 6px; margin: 0 auto; padding: 4px 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.slider .btn { flex: none; }
+.slider li { flex: none; }
 .slider li a { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 0.85rem; color: var(--ok); border: 1px solid var(--border); }
 .slider li a:hover { border-color: var(--ok); }
 .slider li a[aria-current] { background: var(--ok); border-color: var(--ok); color: #06250f; font-weight: 700; }
