@@ -1,7 +1,9 @@
 // app/layout.jsx
 'use client';
 
+import Script from 'next/script';
 import { AuthProvider } from '@/api/AuthContext';
+import SageionChat from '@/components/SageionChat';
 import './globals.css';
 
 export default function RootLayout({ children }) {
@@ -18,7 +20,11 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          {children}
+          <SageionChat />
+        </AuthProvider>
+        <Script src="https://magicchat-core.github.io/prod-ssc-client-cdns/bundle.js" strategy="beforeInteractive" />
       </body>
     </html>
   );

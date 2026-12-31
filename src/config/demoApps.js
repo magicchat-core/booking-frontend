@@ -1,0 +1,7 @@
+// The Sageion app of each demo. Both values are public: they are meant for the page.
+export const DEMO_APPS = {
+  demo_0: { appId: 'APP-myaiz4pu-n72ewf', apiKey: '<your client secret>', region: 'US' },
+};
+
+// The most advanced demo so far.
+export const LATEST_DEMO = Object.keys(DEMO_APPS).at(-1);
