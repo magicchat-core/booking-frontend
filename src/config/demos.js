@@ -191,7 +191,9 @@ const ALL = [
 ];
 
 // "Everything together" (finale: true) is always the last one, wherever new demos are added above.
-export const DEMOS = [...ALL.filter((demo) => !demo.finale), ...ALL.filter((demo) => demo.finale)];
+// CRMFE-12: only demos whose video is public are on the site. The others also need their apps in the backend first (CRMBE-27).
+const SHOWN = ALL.filter((demo) => demo.video);
+export const DEMOS = [...SHOWN.filter((demo) => !demo.finale), ...SHOWN.filter((demo) => demo.finale)];
 export const partOf = (id) => DEMOS.findIndex((demo) => demo.id === id) + 1;
 
 // The first one with something to ask.

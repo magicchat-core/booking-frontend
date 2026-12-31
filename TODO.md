@@ -1,8 +1,10 @@
 # TODO
 
 Reference CRM frontend (Demo1 booking app) that mounts the Sageion widget.
-Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-12.
+Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-13.
 
+- [x] CRMFE-12 Only demos with a public video are on the site: demo_0 to demo_9, with their new apps (the old apps are gone, their chats said "No app
+      found") (feat/crmfe-12-first-ten, 2026-12-31; asked by the user). A later demo appears by itself when it gets its `video` id
 - [x] CRMFE-11 All 25 demos with their new app IDs (feat/crmfe-10-lead-to-live-demo, 2026-12-31). demo_10 and later show our own thumbnail and "coming
       soon" until their videos are on YouTube: then add `video` in `demos.js`. Publish after the backend (CRMBE-27), its settings on Render and the
       switch of the demo account's API addresses to the live server
