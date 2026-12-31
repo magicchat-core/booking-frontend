@@ -50,14 +50,14 @@ export default function DemoList() {
           {found.map(({ demo, i }) => (
             <article key={demo.id} className="card demo-card">
               <a href={`/demos/${demo.id}`} tabIndex={-1} aria-hidden="true">
-                <img src={`https://i.ytimg.com/vi/${demo.video}/maxresdefault.jpg`} alt="" loading="lazy" />
+                <img src={demo.video ? `https://i.ytimg.com/vi/${demo.video}/maxresdefault.jpg` : `/thumbs/${demo.id}.jpg`} alt="" loading="lazy" />
               </a>
               <span className="small muted">Part {i + 1}</span>
               <h3><a href={`/demos/${demo.id}`}>{demo.title}</a></h3>
               <p className="muted">{demo.gain}</p>
               <div className="demo-actions">
                 <a href={liveUrl(demo)} className="btn btn-live" aria-label={`Interactive demo: ${demo.title}`}>Interactive demo</a>
-                <a href={`/demos/${demo.id}`} className="demo-link" aria-label={`Watch the video: ${demo.title}`}>Watch the video</a>
+                <a href={`/demos/${demo.id}`} className="demo-link" aria-label={`${demo.video ? 'Watch the video' : 'What it does'}: ${demo.title}`}>{demo.video ? 'Watch the video' : 'What it does'}</a>
               </div>
             </article>
           ))}

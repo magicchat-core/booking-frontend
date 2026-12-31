@@ -28,7 +28,7 @@ export default function DemoDetail({ id }) {
         </section>
         <section>
           <h2>See how it is built</h2>
-          <DemoVideo video={demo.video} title={demo.title} live={liveUrl(demo)} />
+          {demo.video ? <DemoVideo video={demo.video} title={demo.title} live={liveUrl(demo)} /> : <p className="muted">The video is coming soon. The agent is ready: try it.</p>}
         </section>
       </div>
       <Challenge />

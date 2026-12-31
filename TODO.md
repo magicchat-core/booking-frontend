@@ -3,8 +3,9 @@
 Reference CRM frontend (Demo1 booking app) that mounts the Sageion widget.
 Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-12.
 
-- [ ] CRMFE-11 The chats of the ten demos show "No app found": the clean start of 2026-12-30 deleted their apps. Put the new app IDs in
-      `demoApps.js`, once those apps work with the live server (needs VID-28). Publish together with CRMFE-10
+- [x] CRMFE-11 All 25 demos with their new app IDs (feat/crmfe-10-lead-to-live-demo, 2026-12-31). demo_10 and later show our own thumbnail and "coming
+      soon" until their videos are on YouTube: then add `video` in `demos.js`. Publish after the backend (CRMBE-27), its settings on Render and the
+      switch of the demo account's API addresses to the live server
 - [x] CRMFE-10 The home page leads to the interactive demos (user, 2026-12-31): a button on every card opens the CRM page with that demo's
       chat and a guide with the sentences to ask, a welcome explains the site, search, vertical or horizontal cards, previous and next,
       "Your turn" when a video ends, and an invitation to the free Co-Build (feat/crmfe-10-lead-to-live-demo). Not published yet
