@@ -3,6 +3,8 @@ import DemoSlider from '@/components/DemoSlider';
 import DemoVideo from '@/components/DemoVideo';
 import { DEMOS, liveUrl } from '@/config/demos';
 
+const CODE = 'https://github.com/magicchat-core/booking-frontend/compare', DAY = 'demos-2026-12-31';
+
 // Trying comes first: under the video, most people never found it (CRMFE-10).
 export default function DemoDetail({ id }) {
   const at = DEMOS.findIndex((demo) => demo.id === id);
@@ -29,6 +31,10 @@ export default function DemoDetail({ id }) {
         <section>
           <h2>See how it is built</h2>
           {demo.video ? <DemoVideo video={demo.video} title={demo.title} live={liveUrl(demo)} /> : <p className="muted">The video is coming soon. The agent is ready: try it.</p>}
+          <p>
+            The frontend code (git diff): {demo.id !== 'demo_0' && <><a href={`${CODE}/${DAY}/before_${demo.id}...${DAY}/after_${demo.id}`} className="demo-link" target="_blank" rel="noreferrer">only this demo</a>, </>}
+            <a href={`${CODE}/${DAY}/before_demo_0...${DAY}/after_${demo.id}`} className="demo-link" target="_blank" rel="noreferrer">everything since the CRM had no Sageion</a>
+          </p>
         </section>
       </div>
       <Challenge />
