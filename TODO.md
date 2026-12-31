@@ -1,8 +1,13 @@
 # TODO
 
 Reference CRM frontend (Demo1 booking app) that mounts the Sageion widget.
-Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-10.
+Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-12.
 
+- [ ] CRMFE-11 The chats of the ten demos show "No app found": the clean start of 2026-12-30 deleted their apps. Put the new app IDs in
+      `demoApps.js`, once those apps work with the live server (needs VID-28). Publish together with CRMFE-10
+- [x] CRMFE-10 The home page leads to the interactive demos (user, 2026-12-31): a button on every card opens the CRM page with that demo's
+      chat and a guide with the sentences to ask, a welcome explains the site, search, vertical or horizontal cards, previous and next,
+      "Your turn" when a video ends, and an invitation to the free Co-Build (feat/crmfe-10-lead-to-live-demo). Not published yet
 - [x] CRMFE-9 "Forgot password?" on the sign-in page (email, code and new password, then signed in) and "Change password" for a signed-in
       user (feat/crmfe-9-password-reset, 2026-12-29). Publish after the server has CRMBE-20
 - [x] CRMFE-8 The live server (Render) sleeps after 15 quiet minutes. A page now wakes it (GET /health) when it opens, when someone

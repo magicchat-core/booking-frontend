@@ -1,5 +1,6 @@
 // The demo videos, in course order. The app behind each one is in demoApps.js, under the same id.
 // try: what to type in the chat; {order} becomes an open order of the signed-in user. page: the CRM page that shows the same data.
+// look: instead of try, when there is nothing to ask yet.
 export const DEMOS = [
   {
     id: 'demo_0',
@@ -7,7 +8,8 @@ export const DEMOS = [
     gain: 'Your own product has an AI chat that knows who is signed in, without a second login.',
     video: 'DB9gqWg9Jyo',
     page: '/owner/inventory',
-    try: ['Open the chat: it already knows who is signed in. It gets its first skill in the next video.'],
+    try: [],
+    look: 'It already knows who is signed in. It gets its first skill in the next demo.',
   },
   {
     id: 'demo_1',
@@ -82,3 +84,10 @@ export const DEMOS = [
     try: ['Reorder rice', 'Reorder chicken'],
   },
 ];
+
+// The first one with something to ask.
+const FIRST = DEMOS.find((demo) => demo.try.length);
+
+// The interactive demo: the CRM page with this demo's chat (demoFor in demoApps.js reads the id).
+export const liveUrl = (demo) => `${demo.page}?demo=${demo.id}`;
+export const FIRST_LIVE = liveUrl(FIRST);

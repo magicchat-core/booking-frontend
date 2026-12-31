@@ -36,9 +36,15 @@ export const LATEST_DEMO = Object.keys(DEMO_APPS).at(-1);
 // Which demo's chat belongs on a page: the list has the latest one, a demo page has its own,
 // and the CRM pages keep the one that was opened last.
 export function demoFor(pathname) {
-  const opened = pathname.match(/^\/demos\/(demo_\d+)/)?.[1];
+  const opened = pathname.match(/^\/demos\/(demo_\d+)/)?.[1] ?? new URLSearchParams(window.location.search).get('demo');
   if (pathname === '/') sessionStorage.removeItem('demo');
   else if (DEMO_APPS[opened]) sessionStorage.setItem('demo', opened);
-  const demo = sessionStorage.getItem('demo');
-  return DEMO_APPS[demo] ? demo : LATEST_DEMO;
+  return openedDemo() ?? LATEST_DEMO;
+}
+
+// The demo someone chose in this tab, if any.
+export function openedDemo() {
+  const asked = new URLSearchParams(window.location.search).get('demo');
+  const demo = DEMO_APPS[asked] ? asked : sessionStorage.getItem('demo');
+  return DEMO_APPS[demo] ? demo : null;
 }
