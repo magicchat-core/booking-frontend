@@ -11,7 +11,7 @@ import { openedDemo } from '@/config/demoApps';
 const TO = 'https://scheduledemo2.sageion.com/visit';
 const SITE = 'demo.sageion.com';
 const IDLE_AFTER = 5 * 60 * 1000; // a demo video runs a few minutes without a click
-const SEND_EVERY = 60; // seconds
+const SEND_EVERY = 20; // seconds: what a browser shut down at once can lose
 
 const page = { name: null, seconds: 0, chat: false, lastSign: 0 };
 
