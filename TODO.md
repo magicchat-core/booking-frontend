@@ -1,8 +1,11 @@
 # TODO
 
 Reference CRM frontend (Demo1 booking app) that mounts the Sageion widget.
-Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-14.
+Task IDs `CRMFE-n` follow the TODO rules in the workspace CLAUDE.md. Next free: CRMFE-15.
 
+- [ ] CRMFE-14 The site counts its visitors for the Sageion team: people per day, time, which demos, chat used or not; no cookie, no names, nothing
+      someone types (asked by the user, 2026-12-31; feat/crmfe-14-visit-counter). **Publish only after** the server part (DEMO-9) is on
+      production and the privacy page (LAND-118) says it. Our own browsers: open the site once with `?count=off`
 - [x] CRMFE-13 demo_9 can be finished with the shared account: while the chat waits, the guide shows the order with Approve and Reject, next to the open chat;
       and what to do when there is enough in stock (fix/crmfe-13-approve-here, 2026-12-31; see CRMBE-29)
 - [x] CRMFE-12 Only demos with a public video are on the site: demo_0 to demo_9, with their new apps (the old apps are gone, their chats said "No app
